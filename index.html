@@ -4,7 +4,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#233561">
 <link rel="icon" href="data:,"><title>after</title>
-<link rel="modulepreload" href="./after-9e11d37c32ec.js">
+<link rel="modulepreload" href="./after-bd93851b5524.js">
 <link rel="preload" as="image" href="./flakes.png" crossorigin="anonymous">
 <style>
 @font-face{font-family:SkySong;src:url('./fonts/notoserifsc.woff2') format('woff2');font-display:swap}
@@ -73,32 +73,31 @@ canvas.painting{touch-action:none;cursor:crosshair}
 #modes svg{transition:transform .42s var(--ease)}
 #modes button[aria-pressed=true]{opacity:1}
 #modes button[aria-pressed=true] svg{transform:translateY(-1px) scale(1.08)}
-#sound .waves,#sound .quiet{transform-origin:15px 12px;transition:opacity .2s,transform .32s var(--ease)}
-#sound[aria-checked=false] .waves,#sound[aria-checked=true] .quiet{opacity:0;transform:scale(.65)}
-#modes #reset,#modes #close{opacity:.66;flex:.72;padding-bottom:18px}
-#modes #reset svg,#modes #close svg{width:19px;height:19px}
+#modes #reset,#modes #close,#modes #fullscreen{opacity:.66;flex:.72;min-width:44px;padding-bottom:18px}
+#modes #reset svg,#modes #close svg,#modes #fullscreen svg{width:19px;height:19px}
+#fullscreen[aria-pressed=true] .enter,#fullscreen[aria-pressed=false] .exit{display:none}
 @media(hover:hover){#modes button:enabled:hover,#groveControls button:enabled:hover{opacity:1}}
 #period{font:400 23px/36px SkySong,'Songti SC','STSong','SimSun',serif;letter-spacing:.22em;text-indent:.22em;margin-bottom:10px}
 #period:lang(en){font:400 28px/36px SkyRoman,Georgia,serif;letter-spacing:.025em;text-indent:.025em}
 #night{position:relative;cursor:ew-resize;touch-action:none;height:89px;outline-offset:-4px}
 #dial{display:block;width:100%;height:100%;mask-image:linear-gradient(90deg,transparent,#000 16%,#000 84%,transparent)}
-#main,#scenery{padding:0 clamp(12px,5vw,21px)}
-#main label{display:flex;position:relative;height:48px;align-items:center;gap:11px;text-shadow:0 1px 7px #0005;transition:opacity .35s}
-#main label span{font-size:14px;width:auto;letter-spacing:.16em;margin-right:4px}
-#main label small{font-size:12px;letter-spacing:0;opacity:.78}
-#main .scale{position:relative;flex:1;height:44px;min-width:0;display:flex;align-items:center}
+.scales,#scenery{padding:0 clamp(12px,5vw,21px)}
+.scales label{display:flex;position:relative;height:48px;align-items:center;gap:11px;text-shadow:0 1px 7px #0005;transition:opacity .35s}
+.scales label span{font-size:14px;width:auto;letter-spacing:.16em;margin-right:4px}
+.scales label small{font-size:12px;letter-spacing:0;opacity:.78}
+.scales .scale{position:relative;flex:1;height:44px;min-width:0;display:flex;align-items:center}
 .scale:before,.scale:after{content:"";position:absolute;left:6px;right:6px;pointer-events:none}
 .scale:before{height:8px;background:linear-gradient(90deg,#e4ecff52,#e4ecff98,#e4ecff52);mask:repeating-linear-gradient(to right,#000 0 1px,transparent 1px 100%) 0 50%/calc((100% - 1px)/30) 8px repeat-x}
 .scale:after{height:14px;background:linear-gradient(to right,transparent calc(50% - .5px),#fff9 calc(50% - .5px),#fff9 calc(50% + .5px),transparent calc(50% + .5px))}
 .scale b{position:absolute;left:6px;right:6px;height:0;pointer-events:none;z-index:1}
 .scale b:before{content:"";position:absolute;left:var(--at);width:3px;height:21px;border-radius:3px;background:white;transform:translate(-50%,-50%);transition:height .3s var(--ease)}
-#main .scale input{position:relative;width:100%;height:44px;cursor:ew-resize;opacity:0;margin:0;touch-action:none;appearance:none}
-#main input::-webkit-slider-runnable-track{height:44px}
-#main input::-webkit-slider-thumb{appearance:none;margin:0;width:12px;height:44px}
-#main input::-moz-range-thumb{width:12px;height:44px;border:0}
-#main .scale:has(input:focus-visible){outline:1px solid #fffa;border-radius:8px}
+.scales .scale input{position:relative;width:100%;height:44px;cursor:ew-resize;opacity:0;margin:0;touch-action:none;appearance:none}
+.scales input::-webkit-slider-runnable-track{height:44px}
+.scales input::-webkit-slider-thumb{appearance:none;margin:0;width:12px;height:44px}
+.scales input::-moz-range-thumb{width:12px;height:44px;border:0}
+.scales .scale:has(input:focus-visible){outline:1px solid #fffa;border-radius:8px}
 #panel.adjusting #veil{opacity:.71}
-#panel.adjusting #modes,#panel.adjusting #main label:not(.live){opacity:.14}
+#panel.adjusting #modes,#panel.adjusting .scales label:not(.live){opacity:.14}
 #panel:has(#scenery:not([hidden])){touch-action:none}
 #panel:has(#scenery:not([hidden])) #veil{-webkit-backdrop-filter:blur(1.75px);backdrop-filter:blur(1.75px)}
 #panel:not(.shaping):has(#scenery:not([hidden])) #veil{opacity:.88;transition-delay:.27s}
@@ -108,11 +107,11 @@ canvas.painting{touch-action:none;cursor:crosshair}
 #panel.shaping #veil,#panel.shaping #deck,#panel.shaping #modes{opacity:0;transition-duration:.14s}
 #night canvas{transition:transform .28s var(--ease);transform-origin:center 43%}
 #night.live canvas{transform:translateY(-2px)}
-#scenery,#main,#time{transform-origin:center bottom}
+#scenery,.scales,#time{transform-origin:center bottom}
 #panel input[type=range]{-webkit-tap-highlight-color:transparent}
-#main .scale b:before{will-change:left}
-#main .scale:active b:before{height:28px}
-#main .live b:before{height:27px}
+.scales .scale b:before{will-change:left}
+.scales .scale:active b:before{height:28px}
+.scales .live b:before{height:27px}
 #panel #paint{margin-inline:auto}
 #edgePicker p{margin:0 0 16px;letter-spacing:.12em;font-size:13px;text-shadow:0 1px 4px #07122199}
 .choices,#groveControls{display:flex;align-items:center;gap:12px}
@@ -128,10 +127,11 @@ canvas.painting{touch-action:none;cursor:crosshair}
 #festive[aria-checked=true] i:before{transform:translate(17px,3px);background:#fff6eb}
 #modes:lang(en) button,#panel:lang(en) .choices button,#groveControls:lang(en) button,#edgePicker:lang(en) p{letter-spacing:.015em;text-indent:0;white-space:nowrap}
 #modes:lang(en) button{font-size:12px}
-#main:lang(en) label{display:grid;grid-template-columns:54px 32px minmax(0,1fr) 32px;gap:clamp(4px,1.7vw,8px)}
-#main:lang(en) label span{text-align:left;letter-spacing:.005em;margin:0}
-#main:lang(en) label small{font-size:11.5px;text-align:right}
-#main:lang(en) label small:last-child{text-align:left}
+.scales:lang(en) label{display:grid;grid-template-columns:54px 32px minmax(0,1fr) 32px;gap:clamp(4px,1.7vw,8px)}
+#mixer:lang(en) label{grid-template-columns:63px 24px minmax(0,1fr) 31px}
+.scales:lang(en) label span{text-align:left;letter-spacing:.005em;margin:0}
+.scales:lang(en) label small{font-size:11.5px;text-align:right}
+.scales:lang(en) label small:last-child{text-align:left}
 #groveControls:lang(en){gap:clamp(5px,3vw,16px)}
 #groveControls:lang(en) #festive{gap:8px}
 #edgePicker:lang(en) p,#panel:lang(en) .choices button{font-size:14px}
@@ -147,8 +147,8 @@ canvas.painting{touch-action:none;cursor:crosshair}
  #deck{padding-bottom:7px}
  #period{margin:0}
  #modes button{min-height:48px;gap:3px}
- #main label{height:clamp(33px,13vh,44px)}
- #main .scale,#main .scale input{height:100%}
+ .scales label{height:clamp(33px,13vh,44px)}
+ .scales .scale,.scales .scale input{height:100%}
  #edgePicker p{margin-bottom:7px}
  #groveControls{margin:4px 0 0}
  #panel .choices button{height:68px}
@@ -180,7 +180,8 @@ if (/[?&](t|night|fir|bare|quiet|rain|scene|courtyard|concrete)(=|&|$)/.test(loc
         <canvas id="dial" aria-hidden="true"></canvas>
       </div>
     </section>
-    <section id="main" data-label="snow" hidden></section>
+    <section id="main" class="scales" data-label="snow" hidden></section>
+    <section id="mixer" class="scales" data-label="mix" hidden></section>
     <section id="scenery" data-label="scene" hidden>
       <div id="edgePicker" role="group" data-label="draw" hidden>
         <p data-text="draw"></p>
@@ -213,12 +214,14 @@ if (/[?&](t|night|fir|bare|quiet|rain|scene|courtyard|concrete)(=|&|$)/.test(loc
     <button data-view="scenery" aria-pressed="false" aria-controls="scenery">
       <svg viewBox="0 0 24 24"><path d="m8 3-4 8h2l-4 7h12l-4-7h2zM8 18v3m6-12 4-2 4 2v11M18 7v13"/></svg><span data-text="scene"></span>
     </button>
-    <button id="sound" role="switch" aria-checked="true">
+    <button id="sound" data-view="mixer" aria-pressed="false" aria-controls="mixer">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10v4M7.5 6v12M12 2.5v19M16.5 8v8M21 10v4"/></svg><span data-text="sound"></span>
+    </button>
+    <button id="fullscreen" hidden>
       <svg viewBox="0 0 24 24" aria-hidden="true">
-        <path d="M2.5 9H7l5-4.5v15L7 15H2.5z"/>
-        <path class="waves" d="M15.5 8.5a5 5 0 0 1 0 7M18.3 5.7a9 9 0 0 1 0 12.6"/>
-        <path class="quiet" d="m16 9.5 5 5m0-5-5 5"/>
-      </svg><span data-text="sound"></span>
+        <path class="enter" d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/>
+        <path class="exit" d="M9 3v6H3m12-6v6h6M3 15h6v6m6 0v-6h6"/>
+      </svg>
     </button>
     <button id="close" data-label="close"><svg viewBox="0 0 24 24"><path d="m5 9 7 7 7-7"/></svg></button>
   </nav>
@@ -236,6 +239,6 @@ if (/[?&](t|night|fir|bare|quiet|rain|scene|courtyard|concrete)(=|&|$)/.test(loc
 </aside>
 <p id="err" hidden data-text="unavailable">这台设备暂时无法显示天空，请尝试开启浏览器的图形加速。</p>
 <script>
-window.skyReady = import('./after-9e11d37c32ec.js').then(module => module.start()).catch(e=>{document.querySelector('#err').hidden=false;throw e})
+window.skyReady = import('./after-bd93851b5524.js').then(module => module.start()).catch(e=>{document.querySelector('#err').hidden=false;throw e})
 </script>
 </html>
