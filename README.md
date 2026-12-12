@@ -1,3 +1,3 @@
-在一切之后，躺下来，看雪落向你。
+在一切之后
 
-After everything, lie back and watch the snow fall toward you.
+after everything
