@@ -1,0 +1,241 @@
+<!doctype html>
+<html lang="zh-Hans" data-language="auto">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#233561">
+<link rel="icon" href="data:,"><title>after</title>
+<link rel="modulepreload" href="./after-9e11d37c32ec.js">
+<link rel="preload" as="image" href="./flakes.png" crossorigin="anonymous">
+<style>
+@font-face{font-family:SkySong;src:url('./fonts/notoserifsc.woff2') format('woff2');font-display:swap}
+@font-face{font-family:SkyRoman;src:url('./fonts/newsreader.woff2') format('woff2');font-display:swap}
+@font-face{font-family:HintSong;src:url('./fonts/notoserifsc-hint.woff2') format('woff2');font-display:swap}
+@font-face{font-family:HintRoman;src:url('./fonts/newsreader-hint.woff2') format('woff2');font-display:swap}
+@font-face{font-family:SkyHan;src:url('./fonts/notosanssc.woff2') format('woff2');font-display:swap}
+@font-face{font-family:SkyLatin;src:url('./fonts/inter.woff2') format('woff2');font-display:swap}
+:root{--ui:SkyHan,'PingFang SC','Microsoft YaHei',sans-serif}
+:root:lang(en){--ui:SkyLatin,-apple-system,system-ui,sans-serif}
+#invitation{position:fixed;inset:50% 0 auto;transform:translateY(-50%);margin:0;text-align:center;pointer-events:none;user-select:none;-webkit-user-select:none;font:400 15.5px/1.65 HintSong,'Songti SC','STSong','SimSun',serif;letter-spacing:.14em;text-indent:.14em;color:#fafbff;text-shadow:0 1px 4px #040c1890;opacity:0;animation:invite 4.3s ease-in-out 2s both}
+#invitation:lang(en){font-family:HintRoman,Georgia,serif;font-size:17px;letter-spacing:.023em;text-indent:.023em}
+#invitation.day{color:#192233;text-shadow:0 1px 3px #fffc}
+@keyframes invite{0%,100%{opacity:0}18%,73%{opacity:.86}}
+*{box-sizing:border-box}
+body{margin:0;background:#14234a;overflow:hidden;font:400 14px var(--ui);color:#f4f6fa;-webkit-tap-highlight-color:transparent}
+#panel[data-loading]{visibility:hidden}
+#sky,#opening{position:fixed;inset:0;width:100%;height:100%}
+#sky{touch-action:manipulation}
+#opening{pointer-events:none;background:radial-gradient(ellipse at 51% 62%,#577fc2,#253e76 46%,#101932 88%)}
+#opening img{display:block;width:100%;height:100%}
+[hidden]{display:none!important}
+#tools{position:fixed;left:50%;bottom:max(18px,env(safe-area-inset-bottom));transform:translateX(-50%);width:min(354px,93vw);background:rgba(24,30,38,.76);backdrop-filter:blur(22px);-webkit-backdrop-filter:blur(22px);border:1px solid #fff2;border-radius:23px;box-shadow:0 10px 42px #0e1a2c21;padding:12px 17px 9px;max-height:calc(100dvh - 44px);overflow:auto;scrollbar-width:none}
+nav,footer,label{display:flex;align-items:center}
+nav,footer{justify-content:space-between;gap:6px}
+nav{margin-bottom:8px}
+button,input,select{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
+button{min-height:38px;padding:0 11px;border-radius:16px;display:inline-grid;place-items:center}
+button[aria-pressed=true]{background:#f0f2f5;color:#1b232c}
+button:active{opacity:.6}
+svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.55;stroke-linecap:round;stroke-linejoin:round}
+label{height:40px;font-size:13px;letter-spacing:.08em;gap:10px}
+label span{width:4.5em;white-space:nowrap}
+input[type=range]{appearance:none;flex:1;width:0;height:36px;margin:0;touch-action:pan-y}
+input[type=range]::-webkit-slider-runnable-track{height:3px;border-radius:4px;background:linear-gradient(to right,#ecf1f5 var(--p),#ffffff38 var(--p))}
+input[type=range]::-webkit-slider-thumb{appearance:none;background:#f7fbff;width:15px;height:15px;border-radius:50%;margin-top:-6px;box-shadow:0 1px 5px #0004}
+footer{border-top:1px solid #fff2;margin-top:7px;padding-top:3px}
+footer button{font-size:12px;letter-spacing:.08em;color:#e1e7ed;padding:0 4px}
+option{color:#111}
+#err{position:absolute;inset:40% 10%;text-align:center;color:white;text-shadow:0 1px 5px #09142e}
+canvas.painting{touch-action:none;cursor:crosshair}
+#guide{position:fixed;inset:15%;border:1px dashed #fff9;box-shadow:0 0 0 100vmax #b1d6f718;pointer-events:none;border-radius:7px}
+#tools{width:min(332px,87vw);bottom:auto;top:50%;transform:translate(-50%,-50%);padding:10px 14px;max-height:74dvh}
+#tools nav{margin:0}
+#tools button{padding:0 9px;white-space:nowrap}
+#tools input{accent-color:#f1f4fa}
+#tools input::-webkit-slider-runnable-track{background:#fff5}
+#tools label{height:33px}
+#tools small{font-size:11px;color:#ccd6dc}
+#tools select{background:#ffffff14;border-radius:6px;padding:3px 6px}
+#tools button:disabled{opacity:.35;cursor:default}
+#hint{margin:0 0 6px;font-size:12px;color:#e3ebf2;text-align:center}
+#tools footer{margin-top:4px}
+#tools #done{font-weight:bold;color:#fff}
+#panel{--ease:cubic-bezier(.19,.72,.18,1);position:fixed;inset:auto 0 max(17px,env(safe-area-inset-bottom));margin:auto;width:min(372px,96vw);text-align:center;font-size:13px;line-height:1.4;color:#f7f9ff;text-shadow:0 1px 8px #06122355;isolation:isolate;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;touch-action:manipulation}
+#panel[aria-hidden=true]{opacity:0;pointer-events:none;transform:translateY(8px);transition:opacity .36s ease,transform .44s var(--ease)}
+#veil{position:absolute;bottom:-100px;left:50%;width:100vw;top:-175px;transform:translateX(-50%);z-index:-1;pointer-events:none;background:linear-gradient(to top,rgba(6,13,25,.91),rgba(9,17,31,.76) 45%,rgba(12,24,39,.48) 69%,transparent);-webkit-backdrop-filter:blur(19px);backdrop-filter:blur(19px);mask-image:linear-gradient(to top,#000 20%,#000 50%,#000c 66%,transparent 96%);transition:opacity .52s var(--ease)}
+#deck{padding-bottom:22px;transition:opacity .3s var(--ease)}
+#panel button{cursor:pointer;min-width:40px;min-height:42px;touch-action:manipulation;padding:0;background:none;color:inherit;display:flex;align-items:center;justify-content:center;border-radius:12px;transition:opacity .24s,transform .27s var(--ease)}
+#panel button:active{transform:scale(.92)}
+#panel :focus-visible{outline:1px solid #ffffffad;outline-offset:2px}
+#panel button:disabled{opacity:.36;cursor:default}
+#panel svg{width:22px;height:22px;stroke-width:1.35}
+#modes{margin:0;gap:0;transition:opacity .36s;align-items:stretch}
+#modes button{flex-direction:column;flex:1;gap:7px;letter-spacing:.13em;text-indent:.13em;opacity:.73;min-height:58px;font-size:12px;line-height:1.4;font-weight:400}
+#modes svg{transition:transform .42s var(--ease)}
+#modes button[aria-pressed=true]{opacity:1}
+#modes button[aria-pressed=true] svg{transform:translateY(-1px) scale(1.08)}
+#sound .waves,#sound .quiet{transform-origin:15px 12px;transition:opacity .2s,transform .32s var(--ease)}
+#sound[aria-checked=false] .waves,#sound[aria-checked=true] .quiet{opacity:0;transform:scale(.65)}
+#modes #reset,#modes #close{opacity:.66;flex:.72;padding-bottom:18px}
+#modes #reset svg,#modes #close svg{width:19px;height:19px}
+@media(hover:hover){#modes button:enabled:hover,#groveControls button:enabled:hover{opacity:1}}
+#period{font:400 23px/36px SkySong,'Songti SC','STSong','SimSun',serif;letter-spacing:.22em;text-indent:.22em;margin-bottom:10px}
+#period:lang(en){font:400 28px/36px SkyRoman,Georgia,serif;letter-spacing:.025em;text-indent:.025em}
+#night{position:relative;cursor:ew-resize;touch-action:none;height:89px;outline-offset:-4px}
+#dial{display:block;width:100%;height:100%;mask-image:linear-gradient(90deg,transparent,#000 16%,#000 84%,transparent)}
+#main,#scenery{padding:0 clamp(12px,5vw,21px)}
+#main label{display:flex;position:relative;height:48px;align-items:center;gap:11px;text-shadow:0 1px 7px #0005;transition:opacity .35s}
+#main label span{font-size:14px;width:auto;letter-spacing:.16em;margin-right:4px}
+#main label small{font-size:12px;letter-spacing:0;opacity:.78}
+#main .scale{position:relative;flex:1;height:44px;min-width:0;display:flex;align-items:center}
+.scale:before,.scale:after{content:"";position:absolute;left:6px;right:6px;pointer-events:none}
+.scale:before{height:8px;background:linear-gradient(90deg,#e4ecff52,#e4ecff98,#e4ecff52);mask:repeating-linear-gradient(to right,#000 0 1px,transparent 1px 100%) 0 50%/calc((100% - 1px)/30) 8px repeat-x}
+.scale:after{height:14px;background:linear-gradient(to right,transparent calc(50% - .5px),#fff9 calc(50% - .5px),#fff9 calc(50% + .5px),transparent calc(50% + .5px))}
+.scale b{position:absolute;left:6px;right:6px;height:0;pointer-events:none;z-index:1}
+.scale b:before{content:"";position:absolute;left:var(--at);width:3px;height:21px;border-radius:3px;background:white;transform:translate(-50%,-50%);transition:height .3s var(--ease)}
+#main .scale input{position:relative;width:100%;height:44px;cursor:ew-resize;opacity:0;margin:0;touch-action:none;appearance:none}
+#main input::-webkit-slider-runnable-track{height:44px}
+#main input::-webkit-slider-thumb{appearance:none;margin:0;width:12px;height:44px}
+#main input::-moz-range-thumb{width:12px;height:44px;border:0}
+#main .scale:has(input:focus-visible){outline:1px solid #fffa;border-radius:8px}
+#panel.adjusting #veil{opacity:.71}
+#panel.adjusting #modes,#panel.adjusting #main label:not(.live){opacity:.14}
+#panel:has(#scenery:not([hidden])){touch-action:none}
+#panel:has(#scenery:not([hidden])) #veil{-webkit-backdrop-filter:blur(1.75px);backdrop-filter:blur(1.75px)}
+#panel:not(.shaping):has(#scenery:not([hidden])) #veil{opacity:.88;transition-delay:.27s}
+#panel:not(.shaping):has(#scenery:not([hidden])) #deck{transition-duration:.5s;transition-timing-function:ease-in-out}
+#scenery button:disabled{pointer-events:none}
+#panel.shaping{pointer-events:none}
+#panel.shaping #veil,#panel.shaping #deck,#panel.shaping #modes{opacity:0;transition-duration:.14s}
+#night canvas{transition:transform .28s var(--ease);transform-origin:center 43%}
+#night.live canvas{transform:translateY(-2px)}
+#scenery,#main,#time{transform-origin:center bottom}
+#panel input[type=range]{-webkit-tap-highlight-color:transparent}
+#main .scale b:before{will-change:left}
+#main .scale:active b:before{height:28px}
+#main .live b:before{height:27px}
+#panel #paint{margin-inline:auto}
+#edgePicker p{margin:0 0 16px;letter-spacing:.12em;font-size:13px;text-shadow:0 1px 4px #07122199}
+.choices,#groveControls{display:flex;align-items:center;gap:12px}
+#panel .choices button{flex:1;flex-direction:column;gap:6px;letter-spacing:.16em;height:84px;border-radius:16px;background:#e7efff0b;border:1px solid #e9f3ff29}
+#panel .choices button[aria-pressed=true]{background:#e7efff21;border-color:#e9f3ff89}
+#panel .choices svg{height:35px;width:48px;stroke-width:1.28}
+#groveControls{margin-top:10px;gap:16px}
+#groveControls button{letter-spacing:.08em}
+#panel #festive{gap:11px;margin-right:auto}
+#festive i{width:32px;height:18px;border-radius:10px;background:#fff3;transition:background .3s}
+#festive i:before{content:"";display:block;width:12px;height:12px;border-radius:50%;background:#f4f7fa;transform:translate(3px,3px);transition:transform .25s var(--ease)}
+#festive[aria-checked=true] i{background:#bc915d}
+#festive[aria-checked=true] i:before{transform:translate(17px,3px);background:#fff6eb}
+#modes:lang(en) button,#panel:lang(en) .choices button,#groveControls:lang(en) button,#edgePicker:lang(en) p{letter-spacing:.015em;text-indent:0;white-space:nowrap}
+#modes:lang(en) button{font-size:12px}
+#main:lang(en) label{display:grid;grid-template-columns:54px 32px minmax(0,1fr) 32px;gap:clamp(4px,1.7vw,8px)}
+#main:lang(en) label span{text-align:left;letter-spacing:.005em;margin:0}
+#main:lang(en) label small{font-size:11.5px;text-align:right}
+#main:lang(en) label small:last-child{text-align:left}
+#groveControls:lang(en){gap:clamp(5px,3vw,16px)}
+#groveControls:lang(en) #festive{gap:8px}
+#edgePicker:lang(en) p,#panel:lang(en) .choices button{font-size:14px}
+#tools:lang(en){width:min(354px,98vw)}
+#tools:lang(en) button{padding:0 4px;font-size:12px;letter-spacing:0}
+#tools:lang(en) label{letter-spacing:0;gap:5px;font-size:12px}
+@media(min-width:800px) and (min-height:540px){
+ #panel{bottom:32px}
+ #veil{width:1150px;top:-190px;background:radial-gradient(ellipse 48% 72% at center 73%,#07101de0 0%,#07101d8f 50%,transparent 100%);mask-image:radial-gradient(ellipse 50% 74% at center 73%,black 5%,#000e 30%,transparent 97%)}
+}
+@media(max-height:520px){
+ #panel{bottom:4px}
+ #deck{padding-bottom:7px}
+ #period{margin:0}
+ #modes button{min-height:48px;gap:3px}
+ #main label{height:clamp(33px,13vh,44px)}
+ #main .scale,#main .scale input{height:100%}
+ #edgePicker p{margin-bottom:7px}
+ #groveControls{margin:4px 0 0}
+ #panel .choices button{height:68px}
+}
+@media(prefers-reduced-motion:reduce){#panel,#panel *{transition:none!important}#invitation{animation-timing-function:steps(1,end)}}
+</style>
+<canvas id="sky" data-label="canvas" role="button" aria-controls="panel" tabindex="0"></canvas>
+<picture id="opening" aria-hidden="true">
+  <source media="(max-aspect-ratio:49/100)" srcset="./opening/tall.webp">
+  <source media="(max-aspect-ratio:54/100)" srcset="./opening/mobile.webp">
+  <source media="(max-aspect-ratio:13/20)" srcset="./opening/phone.webp">
+  <source media="(max-aspect-ratio:86/100)" srcset="./opening/tablet.webp">
+  <source media="(max-aspect-ratio:116/100)" srcset="./opening/square.webp">
+  <source media="(max-aspect-ratio:154/100)" srcset="./opening/landscape.webp">
+  <source media="(max-aspect-ratio:196/100)" srcset="./opening/wide.webp">
+  <img src="./opening/long.webp" alt="" fetchpriority="high">
+</picture>
+<script>
+if (/[?&](t|night|fir|bare|quiet|rain|scene|courtyard|concrete)(=|&|$)/.test(location.search))
+  document.querySelector('#opening img').hidden=true
+</script>
+<p id="invitation" hidden aria-hidden="true" data-text="open"></p>
+<aside id="panel" data-label="menu" inert data-loading>
+  <div id="veil"></div>
+  <div id="deck">
+    <section id="time" data-label="sky">
+      <div id="period"></div>
+      <div id="night" role="slider" data-label="dial" tabindex="0" aria-valuemin="0" aria-valuemax="200">
+        <canvas id="dial" aria-hidden="true"></canvas>
+      </div>
+    </section>
+    <section id="main" data-label="snow" hidden></section>
+    <section id="scenery" data-label="scene" hidden>
+      <div id="edgePicker" role="group" data-label="draw" hidden>
+        <p data-text="draw"></p>
+        <div class="choices">
+          <button data-edge="fir" aria-pressed="true">
+            <svg viewBox="0 0 48 35"><path d="M22 3 16 14l3-1-7 10 5-1-6 8h22l-6-8 5 1-7-10 3 1zM22 30v3"/><path opacity=".58" d="m31 15 3-6 5 10-2-1 5 8h-8M11 20l-2-5-5 9 2-1-4 6h5"/></svg>
+            <span data-text="fir"></span>
+          </button>
+          <button data-edge="block" aria-pressed="false">
+            <svg viewBox="0 0 48 35"><path d="M4 31V14L23 4l13 6v10m-13-16v27M4 19l19-8 13 5M4 25l19-7 6 2"/><path opacity=".65" d="M29 31v-8l11-4 5 2v10m-5-12v12M11 22V11"/></svg>
+            <span data-text="block"></span>
+          </button>
+        </div>
+      </div>
+      <div id="groveControls" hidden>
+        <button id="festive" role="switch" aria-checked="false"><span data-text="holiday"></span><i></i></button>
+        <button id="backtree" data-text="undo"></button><button id="cleartree" data-text="clear"></button>
+      </div>
+      <button id="paint" hidden data-text="paint"></button>
+    </section>
+  </div>
+  <nav id="modes" data-label="navigation">
+    <button id="reset" data-label="reset"><svg viewBox="0 0 24 24"><path d="M4 5v5h5M4 10a8 8 0 1 1 1.9 7.5"/></svg></button>
+    <button data-view="time" aria-pressed="true" aria-controls="time">
+      <svg viewBox="0 0 24 24"><path d="M2 16.5h20M6 20h12M6 14a6 6 0 0 1 12 0M12 2v3M4 5l2 2m14-2-2 2M1.5 11l2 .5m19-0.5-2 .5"/></svg><span data-text="sky"></span>
+    </button>
+    <button data-view="main" aria-pressed="false" aria-controls="main">
+      <svg viewBox="0 0 24 24"><path d="M12 1.5v21M9 3.5l3 3 3-3m-6 17 3-3 3 3M3 7l18 10M3 10.5l4.2-1.2L6 5m12 14-1.2-4.3 4.2-1.2M3 17 21 7M6 19l1.2-4.3L3 13.5M21 10.5l-4.2-1.2L18 5"/></svg><span data-text="snow"></span>
+    </button>
+    <button data-view="scenery" aria-pressed="false" aria-controls="scenery">
+      <svg viewBox="0 0 24 24"><path d="m8 3-4 8h2l-4 7h12l-4-7h2zM8 18v3m6-12 4-2 4 2v11M18 7v13"/></svg><span data-text="scene"></span>
+    </button>
+    <button id="sound" role="switch" aria-checked="true">
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M2.5 9H7l5-4.5v15L7 15H2.5z"/>
+        <path class="waves" d="M15.5 8.5a5 5 0 0 1 0 7M18.3 5.7a9 9 0 0 1 0 12.6"/>
+        <path class="quiet" d="m16 9.5 5 5m0-5-5 5"/>
+      </svg><span data-text="sound"></span>
+    </button>
+    <button id="close" data-label="close"><svg viewBox="0 0 24 24"><path d="m5 9 7 7 7-7"/></svg></button>
+  </nav>
+</aside>
+<div id="guide" hidden></div>
+<aside id="tools" hidden data-label="paint">
+<p id="hint"></p>
+<nav><button data-tool="tree" data-text="tree"></button><button data-tool="building" data-text="building"></button><button data-tool="lamp" data-text="lamp"></button><button data-tool="erase" data-text="erase"></button></nav>
+<label id="rangeopts"><small data-text="near"></small><input id="depth" type="range" data-label="depth" min="0" max="100" value="36"><small data-text="far"></small></label>
+<div id="lightopts" hidden>
+<label><span data-text="brightness"></span><input id="intensity" type="range" min="20" max="230" value="136"><select data-label="lightColor" id="tint"><option value="0" data-text="amber"></option><option value="1" data-text="white"></option><option value="2" data-text="blue"></option></select></label>
+<label><span data-text="reach"></span><input id="spread" type="range" min="35" max="230" value="128"></label>
+</div>
+<footer><button id="undo" data-text="undo"></button><button id="redo" data-text="redo"></button><button id="wipe" data-text="clear"></button><button id="done" data-text="done"></button></footer>
+</aside>
+<p id="err" hidden data-text="unavailable">这台设备暂时无法显示天空，请尝试开启浏览器的图形加速。</p>
+<script>
+window.skyReady = import('./after-9e11d37c32ec.js').then(module => module.start()).catch(e=>{document.querySelector('#err').hidden=false;throw e})
+</script>
+</html>

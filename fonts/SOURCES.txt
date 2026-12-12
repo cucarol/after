@@ -1,0 +1,5 @@
+Noto Serif SC — Chinese sky names and opening hint, 400. https://fonts.google.com/noto/specimen/Noto+Serif+SC
+Noto Sans SC — Chinese controls, 400. https://fonts.google.com/noto/specimen/Noto+Sans+SC
+Newsreader — English sky names and opening hint, 400, optical sizes 28 and 16. https://fonts.google.com/specimen/Newsreader
+Inter — English controls, 400. https://fonts.google.com/specimen/Inter
+WOFF2 subsets served by the Google Fonts CSS API. Each family has its own OFL notice here.
